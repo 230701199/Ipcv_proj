@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FireSight — AI Fire & Smoke Detection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░ BACKGROUND PARTICLE CANVAS ░ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ░ HEADER ░ -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-flame">🔥</span>
+    <span class="logo-text">FireSight</span>
+    <span class="logo-badge">YOLOv8</span>
+  </div>
+  <div class="status-bar">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Connecting…</span>
+  </div>
+</header>
+
+<!-- ░ HERO ░ -->
+<section class="hero">
+  <h1 class="hero-title">FIRE &amp; SMOKE<br/><em>DETECTION</em></h1>
+  <p class="hero-sub">Real-time AI detection powered by YOLOv8. Upload an image, video, or use your webcam.</p>
+</section>
+
+<!-- ░ TABS ░ -->
+<div class="tabs-wrap">
+  <button class="tab active" data-tab="image">📷 Image</button>
+  <button class="tab"        data-tab="video">🎞 Video</button>
+  <button class="tab"        data-tab="webcam">📡 Live Webcam</button>
+</div>
+
+<!-- ░ CONFIDENCE SLIDER ░ -->
+<div class="conf-row">
+  <label>Confidence threshold</label>
+  <input type="range" id="confSlider" min="5" max="95" value="25" step="5" />
+  <span id="confVal">25%</span>
+</div>
+
+<!-- ========== IMAGE TAB ========== -->
+<section class="panel active" id="tab-image">
+  <div class="drop-zone" id="imgDropZone">
+    <input type="file" id="imgInput" accept="image/*" hidden />
+    <div class="drop-icon">🖼</div>
+    <p>Drag &amp; drop an image<br/><strong>or click to browse</strong></p>
+    <p class="hint">PNG · JPG · WEBP · BMP</p>
+  </div>
+
+  <div class="preview-row" id="imgPreviewRow" hidden>
+    <div class="preview-card">
+      <h3>Original</h3>
+      <img id="imgOriginal" alt="original" />
+    </div>
+    <div class="preview-card">
+      <h3>Detected</h3>
+      <img id="imgResult" alt="result" />
+    </div>
+  </div>
+
+  <div id="imgStats" class="stats-box" hidden></div>
+  <button class="btn-run" id="imgRunBtn" hidden>⚡ Detect Fire &amp; Smoke</button>
+  <div class="loader" id="imgLoader" hidden></div>
+</section>
+
+<!-- ========== VIDEO TAB ========== -->
+<section class="panel" id="tab-video">
+  <div class="drop-zone" id="vidDropZone">
+    <input type="file" id="vidInput" accept="video/*" hidden />
+    <div class="drop-icon">🎬</div>
+    <p>Drag &amp; drop a video<br/><strong>or click to browse</strong></p>
+    <p class="hint">MP4 · AVI · MOV · MKV  (max 200 MB)</p>
+  </div>
+
+  <div id="vidPreviewRow" hidden class="preview-row">
+    <div class="preview-card full">
+      <h3>Processed Video</h3>
+      <video id="vidResult" controls></video>
+    </div>
+  </div>
+
+  <div id="vidStats" class="stats-box" hidden></div>
+  <button class="btn-run" id="vidRunBtn" hidden>⚡ Analyse Video</button>
+  <div class="loader" id="vidLoader" hidden></div>
+</section>
+
+<!-- ========== WEBCAM TAB ========== -->
+<section class="panel" id="tab-webcam">
+  <div class="webcam-container">
+    <div class="webcam-card">
+      <h3>Camera Feed</h3>
+      <video id="webcamFeed" autoplay muted playsinline></video>
+    </div>
+    <div class="webcam-card">
+      <h3>Detection Output</h3>
+      <img id="webcamResult" alt="detection output" />
+    </div>
+  </div>
+
+  <div id="webcamStats" class="stats-box" hidden></div>
+
+  <div class="webcam-controls">
+    <button class="btn-run" id="webcamStartBtn">📡 Start Camera</button>
+    <button class="btn-stop" id="webcamStopBtn" hidden>⏹ Stop</button>
+  </div>
+  <div class="loader" id="webcamLoader" hidden></div>
+</section>
+
+<!-- ░ DETECTION FEED ░ -->
+<div class="feed-section" id="feedSection" hidden>
+  <h2 class="feed-title">DETECTION LOG</h2>
+  <div id="feedList" class="feed-list"></div>
+</div>
+
+<!-- ░ TOAST ░ -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
